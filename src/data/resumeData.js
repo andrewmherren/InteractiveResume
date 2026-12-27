@@ -10,7 +10,7 @@ export const roles = [
 ]
 
 // Floating keywords animated in hero section background
-export const keywords = ['Systems', 'Architecture', 'Resilience', 'Scale', 'Pragmatic', 'Ownership']
+export const keywords = ['Systems', 'Architecture', 'LLM Applications', 'Scale', 'Pragmatic', 'Ownership']
 
 // Experience timeline - detailed career history with flip cards
 export const experiences = [
