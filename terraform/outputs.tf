@@ -22,3 +22,8 @@ output "site_url" {
   description = "URL to access the site"
   value       = "https://${var.domain_name}"
 }
+
+output "github_deploy_role_arn" {
+  description = "Role for GitHub Actions (set as repo variable AWS_DEPLOY_ROLE_ARN)"
+  value       = aws_iam_role.github_deploy.arn
+}
