@@ -9,7 +9,7 @@ InteractiveResume is the user's personal resume site, live at www.andrewherren.c
 - React 19, Vite 7, Tailwind CSS v4, ESLint 9. Plain JavaScript (`.jsx`), no TypeScript, no tests.
 - **Content:** `src/data/resumeData.js` (hero phrases, experience timeline) and `src/data/godotOptions.js` (teaser options). Most updates happen here.
 - **Godot teaser:** a Godot 4 web export from the separate [ResumeTeaser](https://github.com/andrewmherren/ResumeTeaser) repo. `npm run update-teaser` (PowerShell, on Windows) copies it from `Export/` into `public/teaser/`; both are git-ignored except the poster image.
-- **Hosting:** static build on AWS S3 + CloudFront, set up with Terraform in `terraform/`. The user deploys from Windows with their AWS profile ([terraform/README.md](terraform/README.md)). Never run Terraform or AWS commands here.
+- **Hosting:** static build on AWS S3 + CloudFront, set up with Terraform in `terraform/`. Deploys are manual runs of a GitHub Actions workflow on `main` (`.github/workflows/deploy.yml`, OIDC role in `terraform/github-deploy.tf`); the user runs Terraform and teaser uploads from Windows with their AWS profile ([terraform/README.md](terraform/README.md)). Never run Terraform or AWS commands here.
 
 ## Checks
 

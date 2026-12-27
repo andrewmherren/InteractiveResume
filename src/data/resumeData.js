@@ -1,20 +1,22 @@
 // Hero typing carousel - rotating phrases displayed in the main hero section
 export const roles = [
     "Full-stack pragmatist",
+    "LLM applications on AWS",
     "Built systems that survived acquisition",
     "From MVP to enterprise healthcare",
     "AWS + compliance at scale",
+    "Tool calling before it had an API",
     "I make complicated things simple"
 ]
 
 // Floating keywords animated in hero section background
-export const keywords = ['Systems', 'Architecture', 'Resilience', 'Scale', 'Pragmatic', 'Ownership']
+export const keywords = ['Systems', 'Architecture', 'Resilience', 'Scale', 'Pragmatic', 'Ownership', 'LLM Applications']
 
 // Experience timeline - detailed career history with flip cards
 export const experiences = [
     {
         id: 1,
-        title: "Senior Software Engineer",
+        title: "Senior Software Engineer II",
         company: "Modernizing Medicine",
         duration: "2023 - Present",
         color: "from-amber-400 to-yellow-500",
@@ -34,7 +36,7 @@ export const experiences = [
         id: 3,
         title: "Failure Analysis Engineer",
         company: "Xerox",
-        duration: "2006 - 2015",
+        duration: "2007 - 2015",
         color: "from-orange-500 to-amber-600",
         summary: "Spent nearly a decade diagnosing complex, low-reproducibility failures in large-scale electromechanical systems. Specialized in building custom diagnostics and investigative tooling to make invisible system behavior observable and debuggable.",
         example: "A particularly difficult software failure occurred frequently across the fleet but rarely on any single machine. I built a tiny Arduino-based serial logger that recorded diagnostic data to an SD card and could be discreetly deployed in the field. The data from these devices gave the software team the visibility they needed to identify the root cause, and the tool was later reused across other product lines."

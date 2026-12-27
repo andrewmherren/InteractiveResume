@@ -26,3 +26,15 @@ variable "bucket_name" {
   type        = string
   default     = "andrewherren.com"
 }
+
+variable "github_repo" {
+  description = "GitHub repo (owner/name) allowed to deploy via GitHub Actions"
+  type        = string
+  default     = "andrewmherren/InteractiveResume"
+}
+
+variable "github_oidc_provider_arn" {
+  description = "ARN of an existing GitHub OIDC provider in this account; leave empty to create one"
+  type        = string
+  default     = ""
+}

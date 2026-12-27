@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { GODOT_OPTIONS } from '../data/godotOptions'
 
 // Godot option shape:
@@ -56,10 +56,10 @@ export const useGodotSelection = () => {
         }
     }, [optionMaps])
 
-    const clearSelection = () => {
+    const clearSelection = useCallback(() => {
         setSelection(null)
         setActiveOption(null)
-    }
+    }, [])
 
     return {
         selection,

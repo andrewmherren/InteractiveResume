@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import GodotTeaser from './GodotTeaser'
 import GodotInfoPanel from './GodotInfoPanel'
 import { useGodotSelection } from '../hooks/useGodotSelection'
@@ -7,17 +7,16 @@ const SplitHero = () => {
     const { selection, activeOption, clearSelection } = useGodotSelection()
     const [isPanelVisible, setIsPanelVisible] = useState(false)
 
-    const handleGenericAction = () => {
+    const handleGenericAction = useCallback(() => {
         clearSelection()
         setIsPanelVisible(false)
-    }
+    }, [clearSelection])
 
-    // Show panel when user first clicks a zone with info
-    useEffect(() => {
-        if (activeOption && !isPanelVisible) {
-            setIsPanelVisible(true)
-        }
-    }, [activeOption, isPanelVisible])
+    // Show panel when user first clicks a zone with info.
+    // Adjusting state during render (not in an effect) avoids an extra render pass.
+    if (activeOption && !isPanelVisible) {
+        setIsPanelVisible(true)
+    }
 
     useEffect(() => {
         // GodotTeaser.jsx will dispatch 'godot-generic-action' when the godot game calls globalThis.handleGodotGenericAction(payload)

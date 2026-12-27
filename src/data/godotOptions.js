@@ -20,9 +20,9 @@ export const GODOT_OPTIONS = [
         summary:
             'I constantly find myself experimenting with new software projects as a way to test different technologies and ideas.',
         bullets: [
-            'Exploring Godot game engine and creating procedural content generation tooling.',
+            'Built Metis, an AI tutor deployed on AWS that maps any topic into prerequisite concepts and teaches it one idea at a time.',
+            'Fine-tuned a model to call custom tools before function-calling APIs existed, and built a codebase assistant using incremental embeddings and semantic search.',
             'Built a basic AI voice assistant in the form of a USB connected 60s style intercom that interfaced with an Electron app and a Python backend.',
-            'Learned Unreal Engine and recreated my former workplace as an allergy themed online multiplayer first person shooter game to share with my former team.',
             'When used car shopping I wrote a script to query a manufacturer\'s API, identify features given a VIN, and calculate a "value to me" score based on price, mileage and features.'
         ]
     },
