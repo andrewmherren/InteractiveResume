@@ -1,0 +1,60 @@
+# Builds the site and deploys it to S3 + CloudFront. Manual only:
+# Actions tab -> Deploy -> Run workflow, on the main branch.
+# Auth is GitHub OIDC: no AWS keys are stored in the repo or its secrets.
+# Setup and the AWS role: terraform/README.md ("Deploying (GitHub Actions)").
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets the job request the OIDC token for AWS
+
+# One deploy at a time; a second run waits rather than cancelling a running sync.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-west-2
+  SITE_BUCKET: andrewherren.com
+
+jobs:
+  deploy:
+    # Only main may deploy (the AWS role refuses other branches too).
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # The Godot teaser export is git-ignored, so it is not in this build.
+      # Leave teaser/ on S3 untouched (no upload, no delete), except the poster
+      # image, which is in git. Teaser updates are uploaded by hand.
+      - name: Upload to S3
+        run: >
+          aws s3 sync dist/ "s3://${SITE_BUCKET}" --delete
+          --exclude "teaser/*"
+          --include "teaser/ResumeTeaser.webp"
+
+      - name: Invalidate CloudFront cache
+        env:
+          DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"

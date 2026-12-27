@@ -30,6 +30,10 @@ npm run build  # Build for production
 npm run update-teaser  # Update Godot teaser from Export folder
 ```
 
+## Deploying
+
+After merging to `main`, deploy from the **Actions** tab: **Deploy → Run workflow** (GitHub Actions → S3 + CloudFront). Teaser uploads and infrastructure changes are manual; see [terraform/README.md](terraform/README.md).
+
 ---
 
 **Built for small teams who like building hard things.**
