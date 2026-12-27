@@ -32,3 +32,16 @@ public/teaser/*
 terraform/.terraform/
 terraform/*.tfstate
 terraform/*.tfstate.backup
+
+# dev-template: secrets
+.env
+.env.*
+
+# dev-template: the user's manual tasks
+next-steps/
+
+# dev-template: Claude Code local settings
+.claude/settings.local.json
+
+# dev-template: OS
+Thumbs.db
